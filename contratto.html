@@ -90,7 +90,7 @@
       </div>
 
       <div class="contract-date">
-        8 DICEMBRE 2026
+        6 DICEMBRE 2026
       </div>
 
       <div class="contract-sub">
@@ -124,7 +124,7 @@
 
       <div class="contract-progress-labels-v3">
         <span>11 luglio</span>
-        <span>8 dicembre</span>
+        <span>6 dicembre</span>
       </div>
 
       <div class="progress-track">
@@ -268,10 +268,10 @@
     </div>
     <div class="timeline-item">
       <b>1 dicembre 2026 — Aggiornamento della scadenza</b>
-      <p>Spirit comunica che il termine è stato prolungato all'8 dicembre 2026. Non si presume alcun ulteriore rinnovo.</p>
+      <p>Spirit precisa che la scadenza ufficiale è il 6 dicembre 2026. Non si presume alcun ulteriore rinnovo.</p>
     </div>
     <div class="timeline-item">
-      <b>8 dicembre 2026 — Scadenza aggiornata</b>
+      <b>6 dicembre 2026 — Scadenza aggiornata</b>
       <p>Le prossime decisioni restano da concordare fra Pioggia e Spirit.</p>
     </div>
 
@@ -386,8 +386,8 @@
       <div class="registry-marker-v3">📅</div>
       <div>
         <div class="registry-meta-v3">1 dicembre 2026</div>
-        <div class="registry-title-v3">Estensione della scadenza</div>
-        <div class="registry-text-v3">Termine aggiornato all'<strong>8 dicembre 2026</strong>, come comunicato da Spirit. L'atto originario rimane conservato nello storico.</div>
+        <div class="registry-title-v3">Rettifica della scadenza</div>
+        <div class="registry-text-v3">Termine ufficiale: <strong>6 dicembre 2026</strong>, come comunicato da Spirit. L'atto originario rimane conservato nello storico.</div>
         <div class="registry-state-v3">Termine operativo aggiornato</div>
       </div>
     </div>
@@ -451,7 +451,7 @@
       <div class="acc-body">
         L'Accordo originale indicava validità fino al 7 settembre 2026 e contemplava
         la possibilità di proroga. Lo stato operativo attuale di Casa Sereni registra
-        la Proroga n. 01 fino al 16 ottobre 2026, l'atto di seconda proroga fino al 30 novembre e il termine operativo successivamente esteso all'8 dicembre 2026.
+        la Proroga n. 01 fino al 16 ottobre 2026, l'atto di seconda proroga fino al 30 novembre e il termine operativo ufficiale del 6 dicembre 2026.
       </div>
     </div>
 
@@ -537,7 +537,7 @@
 <script>
 
 const CONTRACT_START = new Date("2026-07-11T00:00:00+02:00");
-const CONTRACT_END   = new Date("2026-12-08T23:59:59+01:00");
+const CONTRACT_END   = new Date("2026-12-06T23:59:59+01:00");
 
 function updateContractStatus(){
 
@@ -555,7 +555,7 @@ function updateContractStatus(){
   const msDay = 24 * 60 * 60 * 1000;
 
   const romeToday = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
-  const remaining = Math.max(0, Math.round((Date.parse("2026-12-08")-Date.parse(romeToday))/msDay));
+  const remaining = Math.max(0, Math.round((Date.parse("2026-12-06")-Date.parse(romeToday))/msDay));
 
   const liveBox =
     document.getElementById("liveBox");
