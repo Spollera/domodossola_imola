@@ -3,20 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8a5b43">
+<meta name="theme-color" content="#173e32">
 <title>Avvisa Pioggia — Casa Sereni</title>
-<link rel="stylesheet" href="assets/style-v3.css?v=11">
+<link rel="stylesheet" href="assets/style-v3.css?v=12">
 </head>
-<body>
+<body class="christmas-v12">
 
 <div class="bg">
   <div class="glow"></div>
   <div class="moon"></div>
-  <div class="fall">🍂</div>
-  <div class="fall">💌</div>
-  <div class="fall">🍁</div>
-  <div class="fall">✨</div>
-  <div class="fall">🍂</div>
+  <div class="fall">❄</div>
   <div class="fog"></div>
 </div>
 
@@ -42,11 +38,9 @@
     </div>
 
     <p class="section-text" style="margin-top:7px">
-      <strong>C'è posta per te! 💌</strong><br><br>
-      Dopo parecchio tempo, <strong>Casa Sereni è tornata operativa</strong>. 👀🍂<br><br>
-      Stasera ci sono firme da celebrare, documenti da consegnare e un nuovo
-      <strong>Protocollo di Decompressione™</strong> da deliberare. ✍️🍷❤️<br><br>
-      Apri Casa Sereni: il pallino rosso 🔴 ti indicherà la nuova pratica da esaminare.
+      <strong>🎅 Comunicazione ufficiale di Casa Sereni</strong><br><br>
+      Nuova matricola, nuove sorprese e importanti decisioni gastronomiche. Babbo Spirit è in arrivo! 🎄<br><br>
+      Si invita Pioggia a consultare il portale, inclusa la nota contrattuale sulla scadenza dell’8 dicembre. Il pallino rosso 🔴 segnala le novità.
     </p>
 
   </div>
@@ -71,12 +65,7 @@ document.getElementById("waBtn").onclick = ()=>{
     window.location.origin +
     window.location.pathname.replace(/notifica-whatsapp\.html.*$/, "index.html");
 
-  const text =
-    "C'è posta per te! 💌\n\n" +
-    "Dopo parecchio tempo, Casa Sereni è tornata operativa. 👀🍂\n\n" +
-    "Stasera ci sono firme da celebrare, documenti da consegnare e un nuovo Protocollo di Decompressione™ da deliberare. ✍️🍷❤️\n\n" +
-    "Apri Casa Sereni: il pallino rosso 🔴 ti indicherà la nuova pratica da esaminare.\n\n" +
-    homeUrl;
+  const text = "🎅 Comunicazione ufficiale di Casa Sereni\n\nNuova matricola, nuove sorprese e importanti decisioni gastronomiche. Babbo Spirit è in arrivo! 🎄\n\nSi invita Pioggia a consultare il portale, inclusa la nota contrattuale sulla scadenza dell’8 dicembre. Il pallino rosso 🔴 segnala le novità.\n\n" + homeUrl;
 
   window.location.href =
     "https://wa.me/?text=" +

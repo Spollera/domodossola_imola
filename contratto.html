@@ -3,20 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8a5b43">
+<meta name="theme-color" content="#173e32">
 <title>Il Contratto — Casa Sereni V3</title>
-<link rel="stylesheet" href="assets/style-v3.css?v=10">
+<link rel="stylesheet" href="assets/style-v3.css?v=12">
 </head>
-<body>
+<body class="christmas-v12">
 
 <div class="bg">
   <div class="glow"></div>
   <div class="moon"></div>
-  <div class="fall">🍂</div>
-  <div class="fall">🍁</div>
-  <div class="fall">🍂</div>
-  <div class="fall">🍁</div>
-  <div class="fall">🍂</div>
+  <div class="fall">❄</div>
   <div class="fog"></div>
 </div>
 
@@ -57,7 +53,7 @@
 
     <div class="stat">
       <small>Proroghe</small>
-      <strong>1 approvata + 1 da firmare</strong>
+      <strong>2 proroghe registrate</strong>
     </div>
 
     <div class="stat">
@@ -94,11 +90,11 @@
       </div>
 
       <div class="contract-date">
-        16 OTTOBRE 2026
+        8 DICEMBRE 2026
       </div>
 
       <div class="contract-sub">
-        Il giorno successivo al compleanno di Spirit. 🎂
+        Termine aggiornato su comunicazione di Spirit; prossime decisioni da concordare.
       </div>
 
     </div>
@@ -128,7 +124,7 @@
 
       <div class="contract-progress-labels-v3">
         <span>11 luglio</span>
-        <span>16 ottobre</span>
+        <span>8 dicembre</span>
       </div>
 
       <div class="progress-track">
@@ -270,6 +266,14 @@
       <b>20 ottobre 2026 — Proroga n. 02 predisposta</b>
       <p>Proposta di ulteriori 45 giorni fino al 30 novembre 2026, da sottoscrivere da Pioggia e Spirit.</p>
     </div>
+    <div class="timeline-item">
+      <b>1 dicembre 2026 — Aggiornamento della scadenza</b>
+      <p>Spirit comunica che il termine è stato prolungato all'8 dicembre 2026. Non si presume alcun ulteriore rinnovo.</p>
+    </div>
+    <div class="timeline-item">
+      <b>8 dicembre 2026 — Scadenza aggiornata</b>
+      <p>Le prossime decisioni restano da concordare fra Pioggia e Spirit.</p>
+    </div>
 
   </div>
 
@@ -371,13 +375,22 @@
           Atto predisposto per ulteriori <strong>45 giorni</strong>, dal 17 ottobre al
           <strong>30 novembre 2026</strong>. Introduce inoltre il Garante Coniugale di Pioggia™.
         </div>
-        <div class="registry-state-v3 waiting">In attesa delle firme</div>
+        <div class="registry-state-v3 waiting">Firme digitali locali non verificate</div>
         <a class="hero-action secondary" href="proroga-02.html" style="margin-top:10px">
-          APRI E FIRMA LA PROROGA →
+          CONSULTA L'ATTO DI PROROGA →
         </a>
       </div>
     </div>
 
+    <div class="registry-item-v3 approved">
+      <div class="registry-marker-v3">📅</div>
+      <div>
+        <div class="registry-meta-v3">1 dicembre 2026</div>
+        <div class="registry-title-v3">Estensione della scadenza</div>
+        <div class="registry-text-v3">Termine aggiornato all'<strong>8 dicembre 2026</strong>, come comunicato da Spirit. L'atto originario rimane conservato nello storico.</div>
+        <div class="registry-state-v3">Termine operativo aggiornato</div>
+      </div>
+    </div>
   </div>
 
 </section>
@@ -438,7 +451,7 @@
       <div class="acc-body">
         L'Accordo originale indicava validità fino al 7 settembre 2026 e contemplava
         la possibilità di proroga. Lo stato operativo attuale di Casa Sereni registra
-        una Proroga n. 01 consensuale fino al 16 ottobre 2026.
+        la Proroga n. 01 fino al 16 ottobre 2026, l'atto di seconda proroga fino al 30 novembre e il termine operativo successivamente esteso all'8 dicembre 2026.
       </div>
     </div>
 
@@ -490,7 +503,7 @@
 </main>
 
 <footer>
-  Casa Sereni — Ufficio Legale non ufficiale 🍂
+  Casa Sereni — Ufficio Legale non ufficiale 🎄
 </footer>
 
 </div>
@@ -519,12 +532,12 @@
 </nav>
 
 
-<script src="assets/common-v3.js?v=10"></script>
+<script src="assets/common-v3.js?v=12"></script>
 
 <script>
 
-const CONTRACT_START = new Date("2026-07-11T00:00:00");
-const CONTRACT_END   = new Date("2026-10-16T23:59:59");
+const CONTRACT_START = new Date("2026-07-11T00:00:00+02:00");
+const CONTRACT_END   = new Date("2026-12-08T23:59:59+01:00");
 
 function updateContractStatus(){
 
@@ -541,11 +554,8 @@ function updateContractStatus(){
 
   const msDay = 24 * 60 * 60 * 1000;
 
-  const remaining =
-    Math.max(
-      0,
-      Math.ceil((CONTRACT_END - now) / msDay)
-    );
+  const romeToday = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
+  const remaining = Math.max(0, Math.round((Date.parse("2026-12-08")-Date.parse(romeToday))/msDay));
 
   const liveBox =
     document.getElementById("liveBox");
@@ -565,12 +575,6 @@ function updateContractStatus(){
 
   liveBox.classList.remove("expiring","expired");
   decisionBox.classList.remove("is-visible");
-
-
-  const isBirthday =
-    now.getFullYear() === 2026 &&
-    now.getMonth() === 9 &&
-    now.getDate() === 15;
 
 
   if(now > CONTRACT_END){
@@ -593,24 +597,6 @@ function updateContractStatus(){
 
   }
 
-  else if(isBirthday){
-
-    liveBox.classList.add("expiring");
-
-    statusBadge.className =
-      "status-badge orange";
-
-    statusBadge.textContent =
-      "🎂 Domani scade l'Accordo";
-
-    daysMini.textContent =
-      "1 giorno";
-
-    daysLabel.textContent =
-      "Manca 1 giorno alla scadenza.";
-
-  }
-
   else if(remaining <= 7){
 
     liveBox.classList.add("expiring");
@@ -622,14 +608,10 @@ function updateContractStatus(){
       "🟠 Accordo in scadenza";
 
     daysMini.textContent =
-      remaining === 1
-        ? "1 giorno"
-        : remaining + " giorni";
+      remaining === 0 ? "Oggi" : remaining === 1 ? "1 giorno" : remaining + " giorni";
 
     daysLabel.textContent =
-      remaining === 1
-        ? "Manca 1 giorno alla scadenza."
-        : "Mancano " + remaining + " giorni alla scadenza.";
+      remaining === 0 ? "L’Accordo raggiunge oggi il termine registrato." : remaining === 1 ? "Manca 1 giorno alla scadenza." : "Mancano " + remaining + " giorni alla scadenza.";
 
   }
 
@@ -669,7 +651,7 @@ document.getElementById("renewBtn").onclick = ()=>{
     document.getElementById("decisionNotice");
 
   notice.textContent =
-    "❤️ Richiesta registrata localmente: Pioggia e Spirit sono invitati a negoziare la Proroga n. 02.";
+    "❤️ Richiesta registrata localmente: Pioggia e Spirit sono invitati a negoziare un eventuale nuovo accordo.";
 
   notice.classList.add("show");
 
@@ -695,6 +677,7 @@ document.getElementById("revokeBtn").onclick = ()=>{
 
 
 updateContractStatus();
+setInterval(updateContractStatus,60000);
 
 </script>
 

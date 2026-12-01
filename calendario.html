@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8a5b43">
+<meta name="theme-color" content="#173e32">
 <title>Calendario — Casa Sereni</title>
-<link rel="stylesheet" href="assets/style-v3.css?v=11">
+<link rel="stylesheet" href="assets/style-v3.css?v=12">
 </head>
-<body>
+<body class="christmas-v12">
 
 <div class="bg">
   <div class="glow"></div>
   <div class="moon"></div>
-  <div class="fall">🍂</div><div class="fall">🍁</div><div class="fall">🍂</div><div class="fall">🍁</div><div class="fall">🍂</div>
+  <div class="fall">❄</div><div class="fall">❄</div><div class="fall">❄</div><div class="fall">❄</div><div class="fall">❄</div>
   <div class="fog"></div>
 </div>
 
@@ -30,7 +30,7 @@
   <h1 style="font-size:29px">Ogni serata lascia una traccia.</h1>
 
   <p class="lead">
-    Le serate sono contrassegnate con ❤️/🍷/👻, gli eventi contrattuali con 📜
+    Le serate sono contrassegnate con ❤️/🍷/👻/🎅, gli eventi contrattuali con 📜
     e i momenti strategici con 🎂.
   </p>
 
@@ -58,7 +58,7 @@
 </main>
 
 <footer>
-  Casa Sereni — serate, ricordi e burocrazia sentimentale 🍂
+  Casa Sereni — serate, ricordi e burocrazia sentimentale 🎄
 </footer>
 
 </div>
@@ -70,11 +70,27 @@
   <a href="archivio.html"><span>🗂️</span>Archivio</a>
 </nav>
 
-<script src="assets/common-v3.js?v=11"></script>
+<script src="assets/common-v3.js?v=12"></script>
 
 <script>
 
 const EVENTS = [
+  {
+    date:"2026-12-01",
+    icon:"🎅",
+    title:"Nuova matricola, vecchie abitudini",
+    note:"Nuova azienda, pasta con broccoli a scelta di Pioggia, consegna speciale, Doctor Strange e coccole.",
+    href:"eventi/2026-12-01-babbo-spirit.html",
+    type:"serata"
+  },
+  {
+    date:"2026-12-08",
+    icon:"📜",
+    title:"Scadenza contrattuale aggiornata",
+    note:"Nuovo termine comunicato da Spirit: deliberazioni contrattuali da concordare.",
+    href:"contratto.html",
+    type:"contratto"
+  },
 
   {
     date:"2026-11-23",
@@ -90,7 +106,7 @@ const EVENTS = [
     date:"2026-10-20",
     icon:"📜",
     title:"Proroga n. 02",
-    note:"45 giorni fino al 30 novembre. Atto integrativo con Garante Coniugale da sottoscrivere.",
+    note:"Atto originario di 45 giorni fino al 30 novembre; scadenza operativa successivamente estesa all'8 dicembre.",
     href:"proroga-02.html",
     type:"contratto"
   },
@@ -238,7 +254,9 @@ const EVENTS = [
 
 ];
 
-let cursor = new Date(2026,10,1);
+const todayISO = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const [currentYear,currentMonth] = todayISO.split("-").map(Number);
+let cursor = new Date(currentYear,currentMonth-1,1);
 
 const names=[
   "Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno",
@@ -283,7 +301,7 @@ function render(){
       el.className = "day";
     }
 
-    if(iso==="2026-11-23"){
+    if(iso===todayISO){
       el.classList.add("today");
     }
 

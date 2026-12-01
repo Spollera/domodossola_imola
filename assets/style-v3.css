@@ -1240,3 +1240,51 @@ footer{text-align:center;color:rgba(255,248,240,.8);font-size:11px;line-height:1
 }
 .marvel-box-v11 .section-text{color:#eee0d7}
 @media(max-width:420px){.outfit-grid-v11{grid-template-columns:1fr}}
+
+
+/* V12 — Christmas Edition (solo sulle pagine correnti) */
+.christmas-v12 {
+  --bg1:#284e42;--bg2:#183e32;--bg3:#102820;
+  --paper:rgba(255,249,238,.97);--ink:#302f27;--muted:#6d665c;
+  --accent:#9d3540;--accent2:#38684d;--line:rgba(51,66,48,.15);
+  --shadow:0 22px 65px rgba(8,28,21,.34);
+}
+.christmas-v12 .moon{background:#ffe5a6;box-shadow:0 0 70px rgba(255,218,141,.30)}
+.christmas-v12 .glow{background:rgba(228,199,127,.23)}
+.christmas-v12 .fall{color:#fff9e9;font-size:21px;opacity:.72}
+.christmas-v12 .fall:nth-child(3){left:18%;animation-duration:14s;animation-delay:2s}
+.christmas-v12 .bottom-nav{background:rgba(18,44,35,.96)}
+.christmas-v12 .pill{background:#f3e5d1;color:#755225;border-color:#e5cc9d}
+.christmas-v12 .choice.selected{border-color:#38684d;background:#e4eedf}
+.christmas-v12 .choice .tick{background:#38684d}
+.christmas-v12 .hero-action:focus-visible,.christmas-v12 button:focus-visible,.christmas-v12 a:focus-visible{outline:3px solid #d6a64b;outline-offset:3px}
+.xmas-title-v12{color:#194a36;font-size:clamp(29px,7vw,39px);line-height:1.04}
+.xmas-home-v12{border:2px solid #e8c984}
+.xmas-contract-link-v12{display:block;margin-top:12px;padding:12px 19px 12px 12px;border-radius:12px;background:#efe5cc;color:#654b24;font-size:12px;line-height:1.5;text-align:center}
+.xmas-count-v12{margin-top:20px;padding:17px 12px 14px;border:1px solid #d6ba7d;background:linear-gradient(155deg,#204e3c,#12372a);border-radius:20px;color:#fff4d8;text-align:center}
+.xmas-count-v12 .eyebrow{opacity:1;color:#efcf90;letter-spacing:1.5px}
+.xmas-count-grid-v12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.xmas-count-grid-v12>div{padding:10px 3px;border-radius:12px;border:1px solid #ffffff20;background:#ffffff0c}
+.xmas-count-grid-v12 b{display:block;font:25px/1 Georgia,serif;color:#fff6e3;font-variant-numeric:tabular-nums}
+.xmas-count-grid-v12 small{display:block;font-size:9px;letter-spacing:.5px;text-transform:uppercase;margin-top:5px}
+.xmas-count-v12 p{font-size:11px;opacity:.82}
+.xmas-stamp-v12{margin-top:12px;background:#e0e9da;color:#2e6245;border:1px solid #bad0b5;padding:11px 9px;border-radius:12px;font-size:11px;font-weight:800;letter-spacing:.7px;text-align:center}
+.xmas-gift-v12{margin-top:14px;padding:20px 14px;background:radial-gradient(circle at 50% 25%,#ae4651,#70252f 70%);border:1px solid #ca9a62;color:#fff4df;text-align:center;border-radius:22px;overflow:hidden}
+.xmas-gift-label-v12{font-size:10px;letter-spacing:1.4px;color:#f6d79c;line-height:1.5;font-weight:700}
+.xmas-gift-button-v12{display:flex;flex-direction:column;align-items:center;margin:15px auto 10px;padding:12px 24px;border:1px solid #efca7b80;border-radius:18px;background:#ffffff0d;color:#fff4df;cursor:pointer}
+.xmas-gift-button-v12 span{font-size:68px;line-height:1.3;display:block;transition:transform .35s ease}
+.xmas-gift-button-v12:hover span,.xmas-gift-button-v12.opened span{transform:rotate(-8deg) scale(1.12)}
+.xmas-gift-button-v12 strong{font-size:13px}
+.xmas-gift-message-v12{margin:12px 0;padding:12px;border:1px dashed #e6c084;border-radius:12px;font-size:13px;line-height:1.5;color:#fff2d6}
+.xmas-gift-message-v12[hidden]{display:none}
+.xmas-gift-line-v12{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:14px 0 8px}
+.xmas-gift-v12 small{font-size:11px;opacity:.86;line-height:1.5}
+.xmas-cinema-v12{margin-top:14px;padding:18px;border-radius:20px;background:linear-gradient(155deg,#28283d,#182a37);color:#fff6e7}
+.xmas-cinema-v12 .eyebrow{color:#eac58c;opacity:1}
+.xmas-cinema-v12 h3{margin:9px 0;font-size:23px}
+.xmas-cinema-v12 ul{padding-left:20px;margin:12px 0;line-height:1.6;font-size:13px}
+.xmas-cinema-v12 p{font-size:12px;line-height:1.6;opacity:.85}
+@media (prefers-reduced-motion:reduce){
+  .christmas-v12 .fall,.christmas-v12 .fog,.cs-update-dot{animation:none}
+  .xmas-gift-button-v12 span{transition:none}
+}
